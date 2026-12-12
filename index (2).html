@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A slow wish for you</title>
+<meta name="claude:search" content="A tap-for-a-random-wish page with a sleepy sloth theme. Each tap shows a new short good-luck message over a soft jungle background, and a button gives another one. Looks like a calm pastel green phone page, similar to a fortune cookie or a daily affirmation card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --moss:#4f7a45; --fern:#a9c98a; --mist:#e4ecda; --bark:#3f3226; --fur:#c9a27a; --dusk:#8b80b3;
+  --panel:rgba(255,255,255,.86); --ink:#34402c; --btn:#4f7a45; --btn-ink:#f5fbef;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --moss:#8fbd7f; --fern:#2f4a2b; --mist:#16200f; --bark:#e8dccb; --fur:#b88f66; --dusk:#a79dd0;
+    --panel:rgba(24,34,20,.84); --ink:#e6f0dc; --btn:#a9d493; --btn-ink:#152010;
+  }
+}
+:root[data-theme="dark"]{
+  --moss:#8fbd7f; --fern:#2f4a2b; --mist:#16200f; --bark:#e8dccb; --fur:#b88f66; --dusk:#a79dd0;
+  --panel:rgba(24,34,20,.84); --ink:#e6f0dc; --btn:#a9d493; --btn-ink:#152010;
+}
+html{height:100%; scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; min-height:100%; background:var(--mist); color:var(--ink);
+  font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+  overflow-x:hidden;
+}
+.bg{position:fixed; inset:0; z-index:0; background-size:cover; background-position:center; transition:opacity .9s ease}
+.bg.off{opacity:0}
+.wash{position:fixed; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(to bottom, transparent 35%, var(--mist) 140%); opacity:.55}
+.branch{position:fixed; top:0; left:0; width:100%; height:90px; z-index:2; pointer-events:none}
+.sloth{position:fixed; top:0; right:12%; z-index:2; width:84px; height:150px; transform-origin:50% 0; pointer-events:none}
+.sloth.sway{animation:sway 1.4s ease-in-out 1}
+@keyframes sway{0%{transform:rotate(0)}30%{transform:rotate(9deg)}65%{transform:rotate(-6deg)}100%{transform:rotate(0)}}
+main{position:relative; z-index:3; width:100%; max-width:30rem; padding:0 1.25rem 1.75rem; box-sizing:border-box; text-align:center}
+.card{background:var(--panel); border-radius:1.6rem 1.6rem 1.6rem .5rem; padding:1.6rem 1.4rem 1.4rem;
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+.lead{margin:0 0 .7rem; font-size:.95rem; color:var(--moss); font-weight:500}
+.wish{margin:0; font-size:1.55rem; line-height:1.4; font-weight:500; min-height:6.4em; display:flex; align-items:center; justify-content:center}
+.wish span{transition:opacity .35s ease}
+.wish span.out{opacity:0}
+button{margin-top:1.1rem; font:inherit; font-weight:600; font-size:1.05rem; border:0; cursor:pointer;
+  background:var(--btn); color:var(--btn-ink); padding:.85rem 1.7rem; border-radius:999px; min-height:48px}
+.note{margin:.9rem 0 0; font-size:.85rem; color:var(--ink); opacity:.8}
+button:focus-visible{outline:3px solid var(--dusk); outline-offset:3px}
+button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.sloth.sway{animation:none}.bg,.wish span{transition:none}}
+</style>
+</head>
+<body>
+<div class="bg" id="bgA"></div>
+<div class="bg off" id="bgB"></div>
+<div class="wash"></div>
+
+<svg class="branch" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-10 22 C80 8 160 40 260 24 S380 10 420 26 L420 0 L-10 0 Z" fill="#6a4f38"/>
+  <g fill="#6f9a56"><ellipse cx="60" cy="34" rx="22" ry="8" transform="rotate(25 60 34)"/><ellipse cx="190" cy="40" rx="24" ry="8" transform="rotate(-20 190 40)"/><ellipse cx="320" cy="30" rx="22" ry="8" transform="rotate(30 320 30)"/></g>
+</svg>
+<svg class="sloth" id="sloth" viewBox="0 0 84 150" aria-hidden="true">
+  <path d="M30 14 Q42 40 20 62 M54 14 Q42 40 64 62" stroke="#c9a27a" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <ellipse cx="42" cy="88" rx="24" ry="36" fill="#c9a27a"/>
+  <circle cx="42" cy="66" r="22" fill="#d8b894"/>
+  <ellipse cx="34" cy="64" rx="7" ry="9" fill="#8a6c4d" transform="rotate(-18 34 64)"/>
+  <ellipse cx="50" cy="64" rx="7" ry="9" fill="#8a6c4d" transform="rotate(18 50 64)"/>
+  <path d="M30 66 q4 3 8 0 M46 66 q4 3 8 0" stroke="#3f3226" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="42" cy="73" rx="4" ry="3" fill="#3f3226"/>
+  <path d="M37 79 q5 4 10 0" stroke="#3f3226" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>
+
+<main>
+  <div class="card">
+    <p class="lead">A slow wish, just for you</p>
+    <p class="wish" id="wishBox" aria-live="polite"><span id="wishText"></span></p>
+    <button id="again" type="button">Another wish</button>
+    <p class="note" id="note" hidden></p>
+  </div>
+</main>
+
+<script>
+/* Wishes live in wishes.json (same folder). Edit that file to change
+   messages, colours and images. Fields per wish:
+   message  - the text shown
+   color    - optional hex background colour, e.g. "#22939B"
+   image    - optional background image, e.g. "images/peach.jpg"
+   image_prompt - optional note for yourself, never shown */
+const FALLBACK = [
+  { "message": "Go slow today. Slow still gets you there.", "color": "#a9c98a" }
+];
+const gradients = [
+  "linear-gradient(160deg,#cfe3b8,#a9c98a 55%,#86ad73)",
+  "linear-gradient(160deg,#dfe9c9,#b9d49b 55%,#9bbf84)",
+  "linear-gradient(160deg,#d6e6d0,#b4d3b0 55%,#8fb79a)"
+];
+
+let WISHES = [];
+const bgs = [document.getElementById("bgA"), document.getElementById("bgB")];
+const textEl = document.getElementById("wishText");
+const sloth = document.getElementById("sloth");
+let front = 0, bag = [], last = -1;
+
+function imgSrc(s){
+  s = String(s).trim();
+  /* raw base64 starts with a format signature (note: JPEG's starts with a slash) */
+  if (/^\/9j\//.test(s)) return "data:image/jpeg;base64," + s;
+  if (/^iVBOR/.test(s)) return "data:image/png;base64," + s;
+  if (/^UklGR/.test(s)) return "data:image/webp;base64," + s;
+  if (/^R0lGOD/.test(s)) return "data:image/gif;base64," + s;
+  return s; /* data: URI, full URL, or a path like images/sloth1.jpg */
+}
+
+function refill(){
+  bag = WISHES.map((_, i) => i);
+  for (let i = bag.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [bag[i], bag[j]] = [bag[j], bag[i]];
+  }
+  if (bag.length > 1 && bag[bag.length - 1] === last) {
+    [bag[0], bag[bag.length - 1]] = [bag[bag.length - 1], bag[0]];
+  }
+}
+
+function show(i){
+  const w = WISHES[i];
+  const next = bgs[1 - front], cur = bgs[front];
+  if (w.image) {
+    next.style.backgroundColor = w.color || "";
+    next.style.backgroundImage = 'url("' + imgSrc(w.image) + '")';
+  } else if (w.color) {
+    next.style.backgroundImage = "none";
+    next.style.backgroundColor = w.color;
+  } else {
+    next.style.backgroundColor = "";
+    next.style.backgroundImage = gradients[i % gradients.length];
+  }
+  next.classList.remove("off");
+  cur.classList.add("off");
+  front = 1 - front;
+  textEl.classList.add("out");
+  setTimeout(() => { textEl.textContent = w.message; textEl.classList.remove("out"); }, 300);
+  sloth.classList.remove("sway");
+  void sloth.getBoundingClientRect();
+  sloth.classList.add("sway");
+}
+
+function pick(){
+  if (!WISHES.length) return;
+  if (!bag.length) refill();
+  last = bag.pop();
+  show(last);
+}
+
+document.getElementById("again").addEventListener("click", pick);
+
+fetch("wishes.json?v=" + Date.now())
+  .then(r => { if (!r.ok) throw new Error("not found"); return r.json(); })
+  .then(d => { WISHES = Array.isArray(d) && d.length ? d : FALLBACK; })
+  .catch(() => {
+    WISHES = FALLBACK;
+    const n = document.getElementById("note");
+    n.textContent = "Couldn\u2019t load wishes.json. Check that it is in the same folder as index.html and has no JSON typos.";
+    n.hidden = false;
+  })
+  .then(() => { bgs[0].classList.remove("off"); pick(); });
+</script>
+</body>
+</html>
